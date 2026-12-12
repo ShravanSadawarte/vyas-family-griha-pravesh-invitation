@@ -1329,7 +1329,7 @@
     // OPTIONAL STANDALONE HOSTING CONFIGURATION
     // =========================================================
     // 1. Add your WhatsApp number with country code (no '+' or spaces), e.g., '919876543210'
-    const HOST_WHATSAPP_NUMBER = '';
+    const HOST_WHATSAPP_NUMBER = '919408120125';
 
     // 2. Optional Firebase config for external hosting (Netlify / Vercel / GitHub Pages)
     const CUSTOM_FIREBASE_CONFIG = null;
@@ -2062,8 +2062,8 @@
       }
 
       const waText = data.status === 'Joyfully Attending'
-        ? `Namaste Vyas Family! 🙏 We are delighted to confirm our presence for the Griha Pravesh & Housewarming Celebration on Sunday, 27th Dec 2026.\n\nName: ${data.name}\nGuests: ${data.guests}${data.note ? `\nNote: ${data.note}` : ''}`
-        : `Namaste Vyas Family! 🙏 Sending our warmest wishes and blessings for your new home!${data.note ? `\nNote: ${data.note}` : ''}`;
+        ? `Namaste Vyas Family! 🙏 We are delighted to confirm our presence for the Griha Pravesh & Housewarming Celebration on Sunday, 27th Dec 2026.\n\nName: ${data.name}\nPhone: ${data.phone}\nGuests: ${data.guests}${data.note ? `\nNote: ${data.note}` : ''}`
+        : `Namaste Vyas Family! 🙏 Sending our warmest wishes and blessings for your new home!\n\nName: ${data.name}\nPhone: ${data.phone}${data.note ? `\nNote: ${data.note}` : ''}`;
 
       const waBase = HOST_WHATSAPP_NUMBER ? `https://wa.me/${HOST_WHATSAPP_NUMBER}` : 'https://wa.me/';
       document.getElementById('whatsapp-confirm-link').href = `${waBase}?text=${encodeURIComponent(waText)}`;
@@ -2106,7 +2106,7 @@
       submitBtn.textContent = 'Confirm Attendance';
       showPass(rsvpData);
       triggerMiniSprinkle(window.innerWidth / 2, window.innerHeight * 0.45);
-      showToast('Your Digital Invitation Pass is ready! 🎉');
+      showToast('RSVP submitted! Share on WhatsApp to notify host. 📱');
     });
 
     document.getElementById('new-rsvp-btn').addEventListener('click', () => {
