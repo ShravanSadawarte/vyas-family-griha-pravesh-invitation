@@ -1249,6 +1249,26 @@
             >
               Export CSV
             </button>
+            <button
+              id="export-json-btn"
+              type="button"
+              class="shrink-0 px-4 py-2 rounded-full bg-gold text-kumkumDeep text-xs uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              Export JSON
+            </button>
+            <button
+              id="import-json-btn"
+              type="button"
+              class="shrink-0 px-4 py-2 rounded-full bg-kumkum text-goldLight text-xs uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              Import JSON
+            </button>
+            <input
+              id="import-json-file"
+              type="file"
+              accept=".json"
+              class="hidden"
+            />
           </div>
         </div>
 
@@ -2187,6 +2207,63 @@
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
       showToast('Guest list exported as CSV!');
+    });
+
+    // Export all data (RSVPs + Blessings) as JSON
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      if (allRsvps.length === 0 && allBlessings.length === 0) {
+        showToast('No data to export yet.');
+        return;
+      }
+      const exportData = {
+        exportedAt: new Date().toISOString(),
+        rsvps: allRsvps,
+        blessings: allBlessings,
+        diyaCount: diyaCount
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Vyas-Family-Griha-Pravesh-Responses.json';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Responses exported as JSON!');
+    });
+
+    // Import data from JSON file
+    document.getElementById('import-json-btn').addEventListener('click', () => {
+      document.getElementById('import-json-file').click();
+    });
+
+    document.getElementById('import-json-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const data = JSON.parse(event.target.result);
+          if (data.rsvps) {
+            allRsvps = data.rsvps;
+          }
+          if (data.blessings) {
+            allBlessings = data.blessings;
+          }
+          if (typeof data.diyaCount === 'number') {
+            diyaCount = data.diyaCount;
+            renderDiyaCount();
+          }
+          renderHostDashboard();
+          renderBlessings();
+          showToast('Responses imported from JSON!');
+        } catch (err) {
+          showToast('Invalid JSON file.');
+          console.error(err);
+        }
+      };
+      reader.readAsText(file);
     });
 
     // ---------- 12. Subtle Scroll Reveal Observer ----------
