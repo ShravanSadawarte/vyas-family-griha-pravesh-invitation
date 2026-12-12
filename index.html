@@ -2104,9 +2104,18 @@
 
       submitBtn.disabled = false;
       submitBtn.textContent = 'Confirm Attendance';
-      showPass(rsvpData);
+
+      // Build WhatsApp message with RSVP details
+      const waText = rsvpData.status === 'Joyfully Attending'
+        ? `Namaste Vyas Family! 🙏 We are delighted to confirm our presence for the Griha Pravesh & Housewarming Celebration on Sunday, 27th Dec 2026.\n\nName: ${rsvpData.name}\nPhone: ${rsvpData.phone}\nGuests: ${rsvpData.guests}${rsvpData.note ? `\nNote: ${rsvpData.note}` : ''}`
+        : `Namaste Vyas Family! 🙏 Sending our warmest wishes and blessings for your new home!\n\nName: ${rsvpData.name}\nPhone: ${rsvpData.phone}${rsvpData.note ? `\nNote: ${rsvpData.note}` : ''}`;
+
+      // Directly open WhatsApp to host
+      const waUrl = `https://wa.me/${HOST_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank');
+
       triggerMiniSprinkle(window.innerWidth / 2, window.innerHeight * 0.45);
-      showToast('RSVP submitted! Share on WhatsApp to notify host. 📱');
+      showToast('RSVP submitted! Opening WhatsApp to notify host. 📱');
     });
 
     document.getElementById('new-rsvp-btn').addEventListener('click', () => {
