@@ -1310,6 +1310,38 @@
       return div.innerHTML;
     }
 
+    // ---------- LocalStorage Fallback (persists data when Firebase is not configured) ----------
+    const LS_KEY_BLESSINGS = 'vyas_blessings';
+    const LS_KEY_RSVPS = 'vyas_rsvps';
+    const LS_KEY_DIYA_COUNT = 'vyas_diya_count';
+
+    function loadFromLocalStorage() {
+      try {
+        const storedBlessings = localStorage.getItem(LS_KEY_BLESSINGS);
+        if (storedBlessings) allBlessings = JSON.parse(storedBlessings);
+
+        const storedRsvps = localStorage.getItem(LS_KEY_RSVPS);
+        if (storedRsvps) allRsvps = JSON.parse(storedRsvps);
+
+        const storedDiyaCount = localStorage.getItem(LS_KEY_DIYA_COUNT);
+        if (storedDiyaCount !== null) {
+          diyaCount = parseInt(storedDiyaCount, 10) || 0;
+        }
+      } catch (e) {
+        console.error('LocalStorage load error:', e);
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(LS_KEY_BLESSINGS, JSON.stringify(allBlessings));
+        localStorage.setItem(LS_KEY_RSVPS, JSON.stringify(allRsvps));
+        localStorage.setItem(LS_KEY_DIYA_COUNT, String(diyaCount));
+      } catch (e) {
+        console.error('LocalStorage save error:', e);
+      }
+    }
+
     function copyTextToClipboard(text, successMsg) {
       const tempInput = document.createElement('textarea');
       tempInput.value = text;
@@ -1576,7 +1608,9 @@
     });
 
     // Play audio on ANY click (browsers require user interaction)
-    document.addEventListener('click', () => {
+    // Guarded so it doesn't fight the music toggle button itself
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#music-toggle-btn, #audio-play-btn')) return;
       if (!isMusicPlaying && santoorAudio) {
         santoorAudio.play().then(() => {
           isMusicPlaying = true;
@@ -1746,6 +1780,7 @@
           } else {
             allBlessings = allBlessings.filter((item) => item.id !== id);
             renderBlessings();
+            saveToLocalStorage();
             showToast('Blessing removed.');
           }
         });
@@ -1814,6 +1849,7 @@
           } else {
             allRsvps = allRsvps.filter((item) => item.id !== id);
             renderHostDashboard();
+            saveToLocalStorage();
             showToast('RSVP entry deleted.');
           }
         });
@@ -1833,7 +1869,13 @@
         } else if (CUSTOM_FIREBASE_CONFIG) {
           firebaseConfig = CUSTOM_FIREBASE_CONFIG;
         }
-        if (!firebaseConfig) return;
+        if (!firebaseConfig) {
+          loadFromLocalStorage();
+          renderDiyaCount();
+          renderBlessings();
+          renderHostDashboard();
+          return;
+        }
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -1916,11 +1958,13 @@
         } catch (err) {
           diyaCount += 1;
           renderDiyaCount();
+          saveToLocalStorage();
           showToast('Thank you for lighting a diya for our new home! 🪔');
         }
       } else {
         diyaCount += 1;
         renderDiyaCount();
+        saveToLocalStorage();
         showToast('Thank you for lighting a diya for our new home! 🪔');
       }
     });
@@ -1947,10 +1991,12 @@
         } catch (err) {
           allBlessings.unshift({ id: 'local-' + Date.now(), ...entry });
           renderBlessings();
+          saveToLocalStorage();
         }
       } else {
         allBlessings.unshift({ id: 'local-' + Date.now(), ...entry });
         renderBlessings();
+        saveToLocalStorage();
       }
 
       triggerMiniSprinkle(window.innerWidth / 2, window.innerHeight * 0.45);
@@ -2023,10 +2069,12 @@
         } catch (err) {
           allRsvps.unshift({ id: 'local-' + Date.now(), ...rsvpData });
           renderHostDashboard();
+          saveToLocalStorage();
         }
       } else {
         allRsvps.unshift({ id: 'local-' + Date.now(), ...rsvpData });
         renderHostDashboard();
+        saveToLocalStorage();
       }
 
       submitBtn.disabled = false;
