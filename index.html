@@ -342,6 +342,44 @@
       background: #C99738;
       border-radius: 9999px;
     }
+
+    /* =========================================================
+       HORIZONTAL BLESSINGS WALL (keeps RSVPs in view)
+       ========================================================= */
+    .blessings-wall-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 0 0.5rem 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: #C99738 #FFF9F0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .blessings-wall-track::-webkit-scrollbar {
+      height: 6px;
+    }
+    .blessings-wall-track::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .blessings-wall-track::-webkit-scrollbar-thumb {
+      background: #C99738;
+      border-radius: 9999px;
+    }
+    .blessing-card {
+      flex: 0 0 auto;
+      width: min(280px, 100%);
+    }
+    @media (min-width: 640px) {
+      .blessing-card {
+        width: min(340px, 100%);
+      }
+    }
+    @media (min-width: 1024px) {
+      .blessing-card {
+        width: min(380px, 100%);
+      }
+    }
   </style>
 </head>
 <body class="bg-silk text-rosewood selection:bg-saffron/30 selection:text-kumkumDeep">
@@ -855,8 +893,8 @@
               </div>
             </form>
 
-            <!-- Live Blessings Wall Cards -->
-            <div id="blessings-wall" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Live Blessings Wall Cards (Horizontal Scroll) -->
+            <div id="blessings-wall" class="blessings-wall-track gap-4 sm:gap-6">
               <!-- Populated live -->
             </div>
           </div>
@@ -1723,14 +1761,14 @@
 
       if (sorted.length === 0) {
         wall.innerHTML = `
-          <div class="sm:col-span-2 bg-sandal/60 border-2 border-dashed border-gold/60 rounded-2xl p-8 text-center">
+          <div class="shrink-0 min-w-[260px] sm:min-w-[340px] bg-sandal/60 border-2 border-dashed border-gold/60 rounded-2xl p-8 text-center">
             <p class="font-serif text-xl font-bold text-kumkumDeep mb-1.5">The Blessings Wall Awaits</p>
             <p class="text-sm text-rosewoodMuted">No blessings posted yet &mdash; be the first to light a diya and leave your warm wishes for our new home.</p>
           </div>
         `;
       } else {
         wall.innerHTML = sorted.map((b) => `
-          <article class="bg-sandal/75 border border-gold/50 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+          <article class="blessing-card bg-sandal/75 border border-gold/50 rounded-2xl p-5 flex flex-col justify-between shadow-sm">
             <p class="text-sm text-rosewood leading-relaxed italic mb-4">"${escapeHtml(b.message)}"</p>
             <div>
               <p class="text-xs uppercase tracking-[0.16em] text-kumkum font-bold">&mdash; ${escapeHtml(b.name)}</p>
