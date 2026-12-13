@@ -474,12 +474,6 @@
           </svg>
         </button>
 
-        <p class="mt-4 text-[11px] text-rosewoodMuted/80 flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-marigold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-          </svg>
-          <span>Tap for festive sprinklers &amp; soothing melody</span>
-        </p>
       </div>
     </div>
   </div>
@@ -516,34 +510,7 @@
     </button>
   </div>
 
-  <!-- =========================================================
-       STICKY FESTIVE NAVIGATION BAR
-       ========================================================= -->
-  <header id="sticky-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 -translate-y-full opacity-0">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5">
-      <nav class="bg-silk/95 backdrop-blur-md border border-gold/55 rounded-full px-4 sm:px-6 py-2 shadow-[0_10px_30px_rgba(78,11,22,0.12)] flex items-center justify-between gap-2">
-        <a href="#top" class="font-serif text-lg sm:text-xl font-bold tracking-wide text-kumkumDeep flex items-center gap-2 shrink-0">
-          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-marigold to-goldLight inline-block"></span>
-          <span>Vyas <span class="text-marigold font-semibold">Residence</span></span>
-        </a>
 
-        <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5">
-          <a href="#schedule" class="px-3 py-1.5 rounded-full bg-sandal text-kumkumDeep border border-gold/40 text-[10px] sm:text-xs font-semibold tracking-wider uppercase hover:bg-kumkum hover:text-goldLight transition-colors">
-            Schedule
-          </a>
-          <a href="#blessings" class="px-3 py-1.5 rounded-full bg-sandal text-kumkumDeep border border-gold/40 text-[10px] sm:text-xs font-semibold tracking-wider uppercase hover:bg-kumkum hover:text-goldLight transition-colors">
-            Blessings
-          </a>
-          <a href="#venue" class="px-3 py-1.5 rounded-full bg-sandal text-kumkumDeep border border-gold/40 text-[10px] sm:text-xs font-semibold tracking-wider uppercase hover:bg-kumkum hover:text-goldLight transition-colors">
-            Venue
-          </a>
-          <a href="#rsvp" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kumkum to-kumkumDeep text-goldLight text-[10px] sm:text-xs font-semibold tracking-wider uppercase hover:from-marigold hover:to-gold hover:text-kumkumDeep transition-colors shadow-sm">
-            RSVP
-          </a>
-        </div>
-      </nav>
-    </div>
-  </header>
 
   <!-- =========================================================
        MAIN INVITATION CONTENT
@@ -651,26 +618,17 @@
 
         <!-- Live Countdown Timer (Targeting 4:00 PM IST) -->
         <div class="mb-8" aria-label="Countdown to the celebration">
-          <p id="countdown-label" class="text-[11px] uppercase tracking-[0.24em] text-kumkum font-semibold mb-3.5">
+          <p id="countdown-label" class="text-[11px] uppercase tracking-[0.24em] text-kumkum font-semibold mb-3">
             Counting Down to the Auspicious Evening (4:00 PM IST)
           </p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-md mx-auto">
-            <div class="bg-silk/90 border-2 border-gold/50 rounded-2xl py-3.5 px-2 shadow-[0_8px_20px_rgba(122,22,38,0.08)]">
-              <div id="cd-days" class="font-serif text-3xl sm:text-4xl font-bold text-kumkumDeep">00</div>
-              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-marigold font-semibold mt-0.5">Days</div>
-            </div>
-            <div class="bg-silk/90 border-2 border-gold/50 rounded-2xl py-3.5 px-2 shadow-[0_8px_20px_rgba(122,22,38,0.08)]">
-              <div id="cd-hours" class="font-serif text-3xl sm:text-4xl font-bold text-kumkumDeep">00</div>
-              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-marigold font-semibold mt-0.5">Hours</div>
-            </div>
-            <div class="bg-silk/90 border-2 border-gold/50 rounded-2xl py-3.5 px-2 shadow-[0_8px_20px_rgba(122,22,38,0.08)]">
-              <div id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-kumkumDeep">00</div>
-              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-marigold font-semibold mt-0.5">Mins</div>
-            </div>
-            <div class="bg-silk/90 border-2 border-gold/50 rounded-2xl py-3.5 px-2 shadow-[0_8px_20px_rgba(122,22,38,0.08)]">
-              <div id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-kumkumDeep">00</div>
-              <div class="text-[10px] sm:text-xs uppercase tracking-widest text-marigold font-semibold mt-0.5">Secs</div>
-            </div>
+          <div class="flex items-center justify-center gap-1 text-5xl font-serif font-bold text-kumkumDeep tracking-tight">
+            <span id="cd-days">00</span>
+            <span class="text-goldLight">:</span>
+            <span id="cd-hours">00</span>
+            <span class="text-goldLight">:</span>
+            <span id="cd-minutes">00</span>
+            <span class="text-goldLight">:</span>
+            <span id="cd-seconds">00</span>
           </div>
         </div>
 
@@ -1240,7 +1198,7 @@
           We eagerly await your warm presence &amp; blessings.
         </p>
         <p class="text-xs uppercase tracking-[0.24em] text-silk/80">
-          The Vyas Family &bull; Jamnagar, Gujarat
+          The Vyas Family &bull; Dwarkesh Hing Supplying Co. &bull; Jamnagar, Gujarat
         </p>
         <div class="pt-3 flex flex-wrap items-center justify-center gap-4 text-xs">
           <button
