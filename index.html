@@ -1548,22 +1548,8 @@
     const santoorAudio = document.getElementById('santoor-audio');
     let isMusicPlaying = false;
 
-    // Audio error logging for debugging
-    santoorAudio.addEventListener('error', (e) => {
-      console.error('Audio element error:', e);
-      console.error('Audio error code:', santoorAudio.error?.code);
-      console.error('Audio error message:', santoorAudio.error?.message);
-      showToast('Audio load error - check console (F12)');
-    });
-
-    santoorAudio.addEventListener('loadedmetadata', () => {
-      console.log('Audio loaded successfully, duration:', santoorAudio.duration);
-      showToast('Audio file loaded!', 3000);
-    });
-
-    santoorAudio.addEventListener('canplay', () => {
-      console.log('Audio can play now');
-    });
+    const santoorAudio = document.getElementById('santoor-audio');
+    let isMusicPlaying = false;
 
     function updateMusicUI() {
       const eq = document.getElementById('music-eq');
@@ -1582,15 +1568,12 @@
         santoorAudio.pause();
         isMusicPlaying = false;
         updateMusicUI();
-        showToast('Background music paused.');
       } else {
         santoorAudio.play().then(() => {
           isMusicPlaying = true;
           updateMusicUI();
-          showToast('Playing Santoor Raag Yaman 🎵');
-        }).catch((err) => {
-          console.error('Audio play failed:', err);
-          showToast('Audio play blocked - click the player below-left');
+        }).catch(() => {
+          // Silent fail
         });
       }
     });
@@ -1637,7 +1620,6 @@
         await santoorAudio.play();
         isMusicPlaying = true;
         updateMusicUI();
-        showToast('Playing Santoor Raag Yaman 🎵');
       } catch (err) {
         // Ignore if browser blocks audio
       }
