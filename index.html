@@ -341,12 +341,7 @@
 <body class="bg-silk text-rosewood selection:bg-saffron/30 selection:text-kumkumDeep">
 
   <!-- Santoor Raag Yaman Background Music -->
-  <audio id="santoor-audio" src="santoor-yaman.mp3" loop playsinline controls style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; max-width: 400px; width: 100%;"></audio>
-
-  <!-- Audio Play Button (Click anywhere to start music) -->
-  <button id="audio-play-btn" class="fixed bottom-20 left-20 z-9999 px-6 py-3 bg-kumkum text-goldLight border border-goldLight rounded-full text-sm font-semibold hover:bg-marigold transition-all shadow-lg active:scale-95 cursor-pointer" style="display: none;">
-    ▶ Play Santoor Music
-  </button>
+  <audio id="santoor-audio" src="santoor-yaman.mp3" loop playsinline style="display: none;"></audio>
 
   <!-- =========================================================
        CELEBRATORY SPRINKLERS & MARIGOLD PETALS CANVAS
@@ -1603,20 +1598,6 @@
           updateMusicUI();
         }).catch(() => {
           // Silent fail
-        });
-      }
-    });
-
-    // Play audio on ANY click (browsers require user interaction)
-    // Guarded so it doesn't fight the music toggle button itself
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('#music-toggle-btn, #audio-play-btn')) return;
-      if (!isMusicPlaying && santoorAudio) {
-        santoorAudio.play().then(() => {
-          isMusicPlaying = true;
-          updateMusicUI();
-        }).catch(() => {
-          // Silent fail - user may click again
         });
       }
     });
