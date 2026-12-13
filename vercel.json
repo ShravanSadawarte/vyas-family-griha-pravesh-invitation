@@ -1,9 +1,11 @@
 {
   "version": 2,
   "builds": [
-    { "src": "index.html", "use": "@vercel/static" }
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "santoor-yaman.mp3", "use": "@vercel/static" }
   ],
   "routes": [
+    { "src": "/(.*\\.(mp3|wav|ogg|mp4|webm|aac|jpg|jpeg|png|gif|ico|svg|css|js))", "dest": "/$1" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
