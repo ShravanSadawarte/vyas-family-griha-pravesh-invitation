@@ -349,7 +349,7 @@
 <body class="bg-silk text-rosewood selection:bg-saffron/30 selection:text-kumkumDeep">
 
   <!-- Santoor Raag Yaman Background Music -->
-  <audio id="santoor-audio" src="santoor raag yaman (1).m4a" loop preload="auto"></audio>
+  <audio id="santoor-audio" src="santoor%20raag%20yaman%20(1).m4a" loop preload="auto"></audio>
 
   <!-- =========================================================
        CELEBRATORY SPRINKLERS & MARIGOLD PETALS CANVAS
@@ -1747,35 +1747,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ---------- 3. Save the Date (.ics Download) ----------
-    document.getElementById('add-calendar-btn').addEventListener('click', () => {
-      const icsContent = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Vyas Family//Griha Pravesh Invitation//EN',
-        'BEGIN:VEVENT',
-        'UID:vyas-griha-pravesh-2026@invitation',
-        'DTSTAMP:20261212T000000Z',
-        'DTSTART:20261227T103000Z',
-        'DTEND:20261227T173000Z',
-        'SUMMARY:Vyas Family Griha Pravesh & Housewarming Party',
-        'DESCRIPTION:Shree Ganeshaya Namah. Join the Vyas Family for Satyanarayan Puja (4:00 PM), House Tour (7:00 PM), and Celebration & Dinner (8:30 PM Onwards).',
-        'LOCATION:Vraj Bhumi 2, Lal Vadi, Marketing Yard Road, Plot No-53, Jamnagar, Gujarat - 361001',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
 
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Vyas-Family-Griha-Pravesh.ics';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('Calendar invite downloaded (4:00 PM IST)!');
-    });
 
     // ---------- 4. Interactive Itinerary Accordions ----------
     document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
