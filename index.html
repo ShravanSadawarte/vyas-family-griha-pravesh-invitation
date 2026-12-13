@@ -1613,15 +1613,15 @@
       }
 
       setTimeout(() => {
-        stickyNav.classList.remove('-translate-y-full', 'opacity-0');
-        floatingControls.classList.remove('opacity-0', 'pointer-events-none');
+        if (stickyNav) stickyNav.classList.remove('-translate-y-full', 'opacity-0');
+        if (floatingControls) floatingControls.classList.remove('opacity-0', 'pointer-events-none');
       }, 750);
     }
 
     function closeDoors() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      stickyNav.classList.add('-translate-y-full', 'opacity-0');
-      floatingControls.classList.add('opacity-0', 'pointer-events-none');
+      if (stickyNav) stickyNav.classList.add('-translate-y-full', 'opacity-0');
+      if (floatingControls) floatingControls.classList.add('opacity-0', 'pointer-events-none');
       doorOverlay.classList.remove('doors-opened');
       document.body.style.overflow = 'hidden';
     }
