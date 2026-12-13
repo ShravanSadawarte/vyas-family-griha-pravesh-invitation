@@ -341,7 +341,7 @@
 <body class="bg-silk text-rosewood selection:bg-saffron/30 selection:text-kumkumDeep">
 
   <!-- Santoor Raag Yaman Background Music -->
-  <audio id="santoor-audio" src="santoor-yaman.m4a" loop preload="auto" controls playsinline style="position: fixed; bottom: 20px; left: 20px; z-index: 200; max-width: 300px;"></audio>
+  <audio id="santoor-audio" src="santoor-yaman.m4a" loop preload="auto" playsinline style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; max-width: 400px; width: 100%;"></audio>
 
   <!-- =========================================================
        CELEBRATORY SPRINKLERS & MARIGOLD PETALS CANVAS
@@ -1543,6 +1543,23 @@
     const santoorAudio = document.getElementById('santoor-audio');
     let isMusicPlaying = false;
 
+    // Audio error logging for debugging
+    santoorAudio.addEventListener('error', (e) => {
+      console.error('Audio element error:', e);
+      console.error('Audio error code:', santoorAudio.error?.code);
+      console.error('Audio error message:', santoorAudio.error?.message);
+      showToast('Audio load error - check console (F12)');
+    });
+
+    santoorAudio.addEventListener('loadedmetadata', () => {
+      console.log('Audio loaded successfully, duration:', santoorAudio.duration);
+      showToast('Audio file loaded!', 3000);
+    });
+
+    santoorAudio.addEventListener('canplay', () => {
+      console.log('Audio can play now');
+    });
+
     function updateMusicUI() {
       const eq = document.getElementById('music-eq');
       const label = document.getElementById('music-label');
@@ -1567,8 +1584,8 @@
           updateMusicUI();
           showToast('Playing Santoor Raag Yaman 🎵');
         }).catch((err) => {
-          console.warn('Audio play blocked by browser:', err);
-          showToast('Tap again to enable background music.');
+          console.error('Audio play failed:', err);
+          showToast('Audio play blocked - click the player below-left');
         });
       }
     });
