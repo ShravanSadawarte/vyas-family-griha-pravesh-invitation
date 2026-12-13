@@ -1095,15 +1095,6 @@
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3">
-            <a
-              id="whatsapp-confirm-link"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-emeraldLeaf to-[#134732] text-silk text-xs uppercase tracking-[0.18em] font-semibold hover:opacity-95 transition-opacity text-center shadow-sm"
-            >
-              <span>Share Confirmation on WhatsApp</span>
-            </a>
             <button
               id="new-rsvp-btn"
               type="button"
@@ -2065,8 +2056,6 @@
         ? `Namaste Vyas Family! 🙏 We are delighted to confirm our presence for the Griha Pravesh & Housewarming Celebration on Sunday, 27th Dec 2026.\n\nName: ${data.name}\nPhone: ${data.phone}\nGuests: ${data.guests}${data.note ? `\nNote: ${data.note}` : ''}`
         : `Namaste Vyas Family! 🙏 Sending our warmest wishes and blessings for your new home!\n\nName: ${data.name}\nPhone: ${data.phone}${data.note ? `\nNote: ${data.note}` : ''}`;
 
-      const waBase = HOST_WHATSAPP_NUMBER ? `https://wa.me/${HOST_WHATSAPP_NUMBER}` : 'https://wa.me/';
-      document.getElementById('whatsapp-confirm-link').href = `${waBase}?text=${encodeURIComponent(waText)}`;
       rsvpForm.classList.add('hidden');
       rsvpPass.classList.remove('hidden');
     }
@@ -2110,12 +2099,12 @@
         ? `Namaste Vyas Family! 🙏 We are delighted to confirm our presence for the Griha Pravesh & Housewarming Celebration on Sunday, 27th Dec 2026.\n\nName: ${rsvpData.name}\nPhone: ${rsvpData.phone}\nGuests: ${rsvpData.guests}${rsvpData.note ? `\nNote: ${rsvpData.note}` : ''}`
         : `Namaste Vyas Family! 🙏 Sending our warmest wishes and blessings for your new home!\n\nName: ${rsvpData.name}\nPhone: ${rsvpData.phone}${rsvpData.note ? `\nNote: ${rsvpData.note}` : ''}`;
 
-      // Directly open WhatsApp to host
+      // Directly redirect to WhatsApp to notify host
       const waUrl = `https://wa.me/${HOST_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-      window.open(waUrl, '_blank');
+      window.location.href = waUrl;
 
       triggerMiniSprinkle(window.innerWidth / 2, window.innerHeight * 0.45);
-      showToast('RSVP submitted! Opening WhatsApp to notify host. 📱');
+      showToast('RSVP submitted! Redirecting to WhatsApp... 📱');
     });
 
     document.getElementById('new-rsvp-btn').addEventListener('click', () => {
