@@ -2035,31 +2035,6 @@
       rsvpGuestsWrap.style.display = attending ? '' : 'none';
     });
 
-    function showPass(data) {
-      document.getElementById('pass-badge').textContent =
-        data.status === 'Joyfully Attending' ? 'Confirmed Invitation Pass' : 'Warm Wishes Received';
-      document.getElementById('pass-name').textContent = data.name;
-      document.getElementById('pass-guests').textContent =
-        data.status === 'Joyfully Attending'
-          ? (data.guests === '1' ? '1 Guest' : `${data.guests} Guests`)
-          : 'Sending Wishes';
-
-      const noteWrap = document.getElementById('pass-note-wrap');
-      if (data.note) {
-        document.getElementById('pass-note').textContent = data.note;
-        noteWrap.classList.remove('hidden');
-      } else {
-        noteWrap.classList.add('hidden');
-      }
-
-      const waText = data.status === 'Joyfully Attending'
-        ? `Namaste Vyas Family! 🙏 We are delighted to confirm our presence for the Griha Pravesh & Housewarming Celebration on Sunday, 27th Dec 2026.\n\nName: ${data.name}\nPhone: ${data.phone}\nGuests: ${data.guests}${data.note ? `\nNote: ${data.note}` : ''}`
-        : `Namaste Vyas Family! 🙏 Sending our warmest wishes and blessings for your new home!\n\nName: ${data.name}\nPhone: ${data.phone}${data.note ? `\nNote: ${data.note}` : ''}`;
-
-      rsvpForm.classList.add('hidden');
-      rsvpPass.classList.remove('hidden');
-    }
-
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('rsvp-name').value.trim();
@@ -2075,36 +2050,22 @@
       }
 
       const rsvpData = { name, phone, status, guests, note, createdAt: Date.now() };
-      const submitBtn = document.getElementById('rsvp-submit-btn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Saving RSVP...';
 
+      // Save RSVP in background (don't block redirect)
       if (isCloudReady && currentUser) {
-        try {
-          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'rsvps'), rsvpData);
-        } catch (err) {
-          allRsvps.unshift({ id: 'local-' + Date.now(), ...rsvpData });
-          renderHostDashboard();
-        }
+        addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'rsvps'), rsvpData)
+          .catch(err => console.error('RSVP save failed:', err));
       } else {
         allRsvps.unshift({ id: 'local-' + Date.now(), ...rsvpData });
         renderHostDashboard();
       }
 
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Confirm Attendance';
-
-      // Build WhatsApp message with RSVP details
+      // Build WhatsApp message and redirect immediately — no pass screen, no button
       const waText = rsvpData.status === 'Joyfully Attending'
         ? `Namaste Vyas Family! 🙏 We are delighted to confirm our presence for the Griha Pravesh & Housewarming Celebration on Sunday, 27th Dec 2026.\n\nName: ${rsvpData.name}\nPhone: ${rsvpData.phone}\nGuests: ${rsvpData.guests}${rsvpData.note ? `\nNote: ${rsvpData.note}` : ''}`
         : `Namaste Vyas Family! 🙏 Sending our warmest wishes and blessings for your new home!\n\nName: ${rsvpData.name}\nPhone: ${rsvpData.phone}${rsvpData.note ? `\nNote: ${rsvpData.note}` : ''}`;
 
-      // Directly redirect to WhatsApp to notify host
-      const waUrl = `https://wa.me/${HOST_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-      window.location.href = waUrl;
-
-      triggerMiniSprinkle(window.innerWidth / 2, window.innerHeight * 0.45);
-      showToast('RSVP submitted! Redirecting to WhatsApp... 📱');
+      window.location.href = `https://wa.me/${HOST_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
     });
 
     document.getElementById('new-rsvp-btn').addEventListener('click', () => {
