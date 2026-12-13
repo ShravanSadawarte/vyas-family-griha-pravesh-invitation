@@ -10,9 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tone.js for Soothing Synthesized Indian Classical Background Music & Auspicious Chimes -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -350,6 +347,9 @@
   </style>
 </head>
 <body class="bg-silk text-rosewood selection:bg-saffron/30 selection:text-kumkumDeep">
+
+  <!-- Santoor Raag Yaman Background Music -->
+  <audio id="santoor-audio" src="santoor raag yaman (1).m4a" loop preload="auto"></audio>
 
   <!-- =========================================================
        CELEBRATORY SPRINKLERS & MARIGOLD PETALS CANVAS
@@ -1679,72 +1679,9 @@
     }
 
     // =========================================================
-    // SOOTHING INDIAN CLASSICAL RAAG MUSIC ENGINE (TONE.JS)
-    // =========================================================
+    // Santoor Raag Yaman Background Music (HTML5 Audio)
+    const santoorAudio = document.getElementById('santoor-audio');
     let isMusicPlaying = false;
-    let musicInitialized = false;
-    let santoorSynth = null;
-    let droneSynth = null;
-    let bellSynth = null;
-    let melodyTimer = null;
-
-    // Serene Raag Bhupali (C Major Pentatonic) note pool for warm, peaceful Indian melody
-    const raagNotes = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5', 'G5'];
-    const phrasePatterns = [
-      ['E4', 'G4', 'A4', 'C5', 'A4', 'G4'],
-      ['C5', 'D5', 'E5', 'D5', 'C5', 'A4'],
-      ['G4', 'A4', 'C5', 'G4', 'E4', 'D4'],
-      ['E4', 'D4', 'C4', 'D4', 'E4', 'G4']
-    ];
-    let currentPhraseIdx = 0;
-    let currentNoteIdx = 0;
-
-    function initMusicEngine() {
-      if (musicInitialized || typeof Tone === 'undefined') return;
-      try {
-        const reverb = new Tone.Reverb({ decay: 5.5, wet: 0.58 }).toDestination();
-        const delay = new Tone.FeedbackDelay('4n', 0.25).connect(reverb);
-        const lowpass = new Tone.Filter(1650, 'lowpass').connect(delay);
-
-        // Warm plucked Santoor / Harp-like synth
-        santoorSynth = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: 'triangle' },
-          envelope: { attack: 0.04, decay: 1.6, sustain: 0.12, release: 2.8 }
-        }).connect(lowpass);
-        santoorSynth.volume.value = -13;
-
-        // Soft ambient Tanpura drone (C3 + G3)
-        droneSynth = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: 'sine' },
-          envelope: { attack: 2.2, decay: 1.0, sustain: 0.85, release: 3.5 }
-        }).connect(reverb);
-        droneSynth.volume.value = -24;
-
-        // Soft auspicious temple bell chime
-        bellSynth = new Tone.Synth({
-          oscillator: { type: 'sine' },
-          envelope: { attack: 0.008, decay: 2.4, sustain: 0, release: 2.2 }
-        }).connect(reverb);
-        bellSynth.volume.value = -14;
-
-        musicInitialized = true;
-      } catch (err) {
-        console.warn('Audio synth init skipped:', err);
-      }
-    }
-
-    function playAuspiciousChime() {
-      if (typeof Tone === 'undefined') return;
-      initMusicEngine();
-      if (!bellSynth) return;
-      try {
-        const now = Tone.now();
-        bellSynth.triggerAttackRelease('C6', '1.8', now);
-        bellSynth.triggerAttackRelease('G5', '2.2', now + 0.18);
-      } catch (err) {
-        // Ignore audio scheduling errors
-      }
-    }
 
     function updateMusicUI() {
       const eq = document.getElementById('music-eq');
@@ -1758,69 +1695,26 @@
       }
     }
 
-    function scheduleNextNote() {
-      if (!isMusicPlaying || !santoorSynth) return;
-      const phrase = phrasePatterns[currentPhraseIdx];
-      const note = phrase[currentNoteIdx];
-
-      try {
-        santoorSynth.triggerAttackRelease(note, '2n');
-        // Gently refresh tanpura drone on phrase start
-        if (currentNoteIdx === 0 && droneSynth) {
-          droneSynth.triggerAttackRelease(['C3', 'G3'], '1m');
-        }
-      } catch (err) {
-        // Safe fallback
-      }
-
-      currentNoteIdx++;
-      let nextDelayMs = 850 + Math.random() * 450;
-      if (currentNoteIdx >= phrase.length) {
-        currentNoteIdx = 0;
-        currentPhraseIdx = (currentPhraseIdx + 1) % phrasePatterns.length;
-        nextDelayMs = 1550; // Peaceful breathing pause between phrases
-      }
-
-      melodyTimer = setTimeout(scheduleNextNote, nextDelayMs);
-    }
-
-    async function startSoothingMusic() {
-      if (typeof Tone === 'undefined') return;
-      try {
-        await Tone.start();
-        initMusicEngine();
-        if (isMusicPlaying) return;
-        isMusicPlaying = true;
-        updateMusicUI();
-        scheduleNextNote();
-      } catch (err) {
-        console.warn('Could not start audio:', err);
-      }
-    }
-
-    function stopSoothingMusic() {
-      isMusicPlaying = false;
-      clearTimeout(melodyTimer);
-      melodyTimer = null;
-      if (droneSynth) {
-        try { droneSynth.releaseAll(); } catch (e) {}
-      }
-      updateMusicUI();
-    }
-
     document.getElementById('music-toggle-btn').addEventListener('click', () => {
       if (isMusicPlaying) {
-        stopSoothingMusic();
+        santoorAudio.pause();
+        isMusicPlaying = false;
+        updateMusicUI();
         showToast('Background music paused.');
       } else {
-        startSoothingMusic();
-        showToast('Playing soothing Raag melody 🎵');
+        santoorAudio.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+          showToast('Playing Santoor Raag Yaman 🎵');
+        }).catch((err) => {
+          console.warn('Audio play blocked by browser:', err);
+          showToast('Tap again to enable background music.');
+        });
       }
     });
 
     document.getElementById('sparkle-trigger-btn').addEventListener('click', () => {
       triggerMiniSprinkle(window.innerWidth / 2, window.innerHeight * 0.35);
-      if (isMusicPlaying) playAuspiciousChime();
     });
 
     // ---------- Application State (Zero Pre-filled Dummy Data) ----------
@@ -1848,16 +1742,12 @@
       // Trigger celebratory golden sprinklers & flower petals right as gates part!
       triggerGateSprinklers();
 
-      // Start soothing Indian background music + gentle temple chime on user tap
+      // Start Santoor Raag Yaman background music on user tap
       try {
-        if (typeof Tone !== 'undefined') {
-          await Tone.start();
-          initMusicEngine();
-          playAuspiciousChime();
-          setTimeout(() => {
-            if (!isMusicPlaying) startSoothingMusic();
-          }, 550);
-        }
+        await santoorAudio.play();
+        isMusicPlaying = true;
+        updateMusicUI();
+        showToast('Playing Santoor Raag Yaman 🎵');
       } catch (err) {
         // Ignore if browser blocks audio
       }
@@ -2176,8 +2066,6 @@
       diyaSvg.classList.add('diya-lit');
       diyaCard.classList.add('diya-lit-card');
       diyaCta.textContent = 'Diya Lit with Blessings ✨';
-
-      if (isMusicPlaying) playAuspiciousChime();
 
       if (isCloudReady && currentUser) {
         try {
