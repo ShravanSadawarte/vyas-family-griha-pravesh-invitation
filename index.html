@@ -341,7 +341,7 @@
 <body class="bg-silk text-rosewood selection:bg-saffron/30 selection:text-kumkumDeep">
 
   <!-- Santoor Raag Yaman Background Music -->
-  <audio id="santoor-audio" src="santoor-yaman.mp3" loop playsinline style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; max-width: 400px; width: 100%;"></audio>
+  <audio id="santoor-audio" src="santoor-yaman.mp3" loop preload="metadata" playsinline style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; max-width: 400px; width: 100%;"></audio>
 
   <!-- Audio Play Button (Click anywhere to start music) -->
   <button id="audio-play-btn" class="fixed bottom-20 left-20 z-9999 px-6 py-3 bg-kumkum text-goldLight border border-goldLight rounded-full text-sm font-semibold hover:bg-marigold transition-all shadow-lg active:scale-95 cursor-pointer" style="display: none;">
@@ -1620,6 +1620,15 @@
         });
       }
     });
+
+    // Sprinkle button handler
+    const sparkleBtn = document.getElementById('sparkle-trigger-btn');
+    if (sparkleBtn) {
+      sparkleBtn.addEventListener('click', () => {
+        triggerMiniSprinkle(window.innerWidth / 2, window.innerHeight * 0.45);
+        showToast('Sprinkle activated! ✨');
+      });
+    }
 
     // ---------- Application State (Zero Pre-filled Dummy Data) ----------
     let db = null;

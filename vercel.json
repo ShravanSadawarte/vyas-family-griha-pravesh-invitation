@@ -5,7 +5,7 @@
     { "src": "santoor-yaman.mp3", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/(.*\\.(mp3|wav|ogg|mp4|webm|aac|jpg|jpeg|png|gif|ico|svg|css|js))", "dest": "/$1" },
+    { "src": "/(.*)\\.(mp3|wav|ogg|mp4|webm|aac|jpg|jpeg|png|gif|ico|svg|css|js)", "dest": "/$1.$2" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
