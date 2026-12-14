@@ -42,6 +42,26 @@ README.md                                       # This file
 
 ---
 
+## 🔐 Host Dashboard PIN (Security)
+
+The Host Responses Dashboard is PIN-protected. For security:
+
+- The PIN is **never stored in the browser code** (`index.html` or any frontend asset). Viewing page source will not reveal it.
+- PIN verification happens **server-side** in `netlify/functions/verify-pin.js`, which compares the entered PIN against the `HOST_DASHBOARD_PIN` environment variable.
+- A successful verification sets an `HttpOnly` session cookie (inaccessible to JavaScript) and failed attempts trigger a temporary lockout (brute-force protection).
+
+### Setting / changing the PIN
+
+1. In Netlify, go to **Site settings → Build & deploy → Environment variables**.
+2. Add (or edit) the variable `HOST_DASHBOARD_PIN` to a 4–8 digit PIN of your choice.
+3. Redeploy the site. Changing the environment variable immediately changes the dashboard PIN — no code change needed.
+
+**Never commit the PIN to git.** Add nothing to `.env` files in the repository.
+
+### Why this matters
+
+The previous implementation hardcoded the PIN (`2026`) directly in `index.html`, so anyone who viewed the page source (or opened the browser console) could read it or bypass the gate entirely. With server-side verification, the secret never leaves the server.
+
 ## 🙏 About
 
 This invitation was lovingly created for **The Vyas Family** to celebrate their new home and Griha Pravesh ceremony in Jamnagar, Gujarat. We eagerly await your warm presence and blessings.

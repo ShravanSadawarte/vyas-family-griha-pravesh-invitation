@@ -1165,7 +1165,7 @@
   </main>
 
   <!-- =========================================================
-       7. HOST RESPONSES DASHBOARD MODAL (PIN: 2026)
+       7. HOST RESPONSES DASHBOARD MODAL (server-verified PIN)
        ========================================================= -->
   <div id="host-modal" class="fixed inset-0 z-[115] hidden items-center justify-center bg-kumkumDeep/65 backdrop-blur-sm p-4">
     <div class="bg-silk border-2 border-gold rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -2125,13 +2125,36 @@
       rsvpForm.classList.remove('hidden');
     });
 
-    // ---------- 11. Host Dashboard Modal Logic (PIN: 2026) ----------
+    // ---------- 11. Host Dashboard Modal Logic (server-verified PIN) ----------
+    // The PIN is never stored in this file. It is verified by a serverless
+    // function (netlify/functions/verify-pin.js) against the
+    // HOST_DASHBOARD_PIN environment variable, which is set in the hosting
+    // provider's dashboard and never shipped to the browser.
     const hostModal = document.getElementById('host-modal');
     const hostPinView = document.getElementById('host-pin-view');
     const hostDashView = document.getElementById('host-dashboard-view');
     const hostPinInput = document.getElementById('host-pin-input');
     const hostPinError = document.getElementById('host-pin-error');
+    const hostPinSubmit = document.querySelector('#host-pin-form button[type="submit"]');
     let isHostUnlocked = false;
+    let failCount = 0;
+    const MAX_FAILURES = 5;
+    const LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
+    let lockoutUntil = 0;
+    const VERIFY_PIN_URL = '/.netlify/functions/verify-pin';
+
+    function setLockout(remainingMs) {
+      lockoutUntil = Date.now() + remainingMs;
+      hostPinInput.disabled = true;
+      hostPinError.textContent = `Too many failed attempts. Please try again in ${Math.ceil(remainingMs / 60000)} minute(s).`;
+      hostPinError.classList.remove('hidden');
+      setTimeout(() => {
+        hostPinInput.disabled = false;
+        hostPinError.classList.add('hidden');
+        hostPinInput.value = '';
+        lockoutUntil = 0;
+      }, remainingMs);
+    }
 
     document.getElementById('open-host-modal-btn').addEventListener('click', () => {
       hostModal.classList.remove('hidden');
@@ -2145,25 +2168,61 @@
         hostDashView.classList.add('hidden');
         hostPinInput.value = '';
         hostPinError.classList.add('hidden');
+        hostPinInput.disabled = false;
         setTimeout(() => hostPinInput.focus(), 100);
       }
     });
 
     document.getElementById('close-host-modal-btn').addEventListener('click', () => {
+      isHostUnlocked = false;
       hostModal.classList.add('hidden');
       hostModal.classList.remove('flex');
     });
 
-    document.getElementById('host-pin-form').addEventListener('submit', (e) => {
+    document.getElementById('host-pin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (hostPinInput.value.trim() === '2026') {
-        isHostUnlocked = true;
-        hostPinError.classList.add('hidden');
-        hostPinView.classList.add('hidden');
-        hostDashView.classList.remove('hidden');
-        renderHostDashboard();
-      } else {
+      const pin = hostPinInput.value.trim();
+      if (!pin) return;
+      if (Date.now() < lockoutUntil) {
+        setLockout(lockoutUntil - Date.now());
+        return;
+      }
+
+      const originalText = hostPinSubmit.textContent;
+      hostPinSubmit.disabled = true;
+      hostPinSubmit.textContent = 'Verifying...';
+
+      try {
+        const res = await fetch(VERIFY_PIN_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin }),
+          credentials: 'same-origin',
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          isHostUnlocked = true;
+          failCount = 0;
+          hostPinError.classList.add('hidden');
+          hostPinView.classList.add('hidden');
+          hostDashView.classList.remove('hidden');
+          renderHostDashboard();
+        } else {
+          failCount += 1;
+          hostPinError.textContent = data.error || 'Incorrect PIN. Please try again.';
+          hostPinError.classList.remove('hidden');
+          hostPinInput.value = '';
+          if (data.locked || failCount >= MAX_FAILURES) {
+            setLockout(LOCKOUT_MS);
+          }
+        }
+      } catch (err) {
+        hostPinError.textContent = 'Verification service unavailable. Please try again later.';
         hostPinError.classList.remove('hidden');
+      } finally {
+        hostPinSubmit.disabled = false;
+        hostPinSubmit.textContent = originalText;
       }
     });
 
