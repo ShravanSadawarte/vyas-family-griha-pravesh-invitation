@@ -75,7 +75,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const ip = clientIp(req.headers);
+  const ip = clientIp(req);
   if (isLocked(ip)) {
     res.setHeader('Content-Type', 'application/json');
     res.status(429).end(
