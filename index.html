@@ -2126,10 +2126,10 @@
     });
 
     // ---------- 11. Host Dashboard Modal Logic (server-verified PIN) ----------
-    // The PIN is never stored in this file. It is verified by a serverless
-    // function (netlify/functions/verify-pin.js) against the
-    // HOST_DASHBOARD_PIN environment variable, which is set in the hosting
-    // provider's dashboard and never shipped to the browser.
+    // The PIN is never stored in this file. It is verified by a Vercel
+    // serverless function (api/verify-pin.js) against the
+    // HOST_DASHBOARD_PIN environment variable, which is set in the Vercel
+    // dashboard and never shipped to the browser.
     const hostModal = document.getElementById('host-modal');
     const hostPinView = document.getElementById('host-pin-view');
     const hostDashView = document.getElementById('host-dashboard-view');
@@ -2141,7 +2141,7 @@
     const MAX_FAILURES = 5;
     const LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
     let lockoutUntil = 0;
-    const VERIFY_PIN_URL = '/.netlify/functions/verify-pin';
+    const VERIFY_PIN_URL = '/api/verify-pin';
 
     function setLockout(remainingMs) {
       lockoutUntil = Date.now() + remainingMs;

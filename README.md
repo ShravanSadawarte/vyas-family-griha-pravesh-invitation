@@ -47,13 +47,13 @@ README.md                                       # This file
 The Host Responses Dashboard is PIN-protected. For security:
 
 - The PIN is **never stored in the browser code** (`index.html` or any frontend asset). Viewing page source will not reveal it.
-- PIN verification happens **server-side** in `netlify/functions/verify-pin.js`, which compares the entered PIN against the `HOST_DASHBOARD_PIN` environment variable.
+- PIN verification happens **server-side** in `api/verify-pin.js`, which compares the entered PIN against the `HOST_DASHBOARD_PIN` environment variable.
 - A successful verification sets an `HttpOnly` session cookie (inaccessible to JavaScript) and failed attempts trigger a temporary lockout (brute-force protection).
 
 ### Setting / changing the PIN
 
-1. In Netlify, go to **Site settings → Build & deploy → Environment variables**.
-2. Add (or edit) the variable `HOST_DASHBOARD_PIN` to a 4–8 digit PIN of your choice.
+1. In Vercel, go to **Project settings → Environment Variables**.
+2. Add (or edit) the variable `HOST_DASHBOARD_PIN` to a 4–8 digit PIN of your choice (currently set to `7880` in your local `.env`).
 3. Redeploy the site. Changing the environment variable immediately changes the dashboard PIN — no code change needed.
 
 **Never commit the PIN to git.** Add nothing to `.env` files in the repository.

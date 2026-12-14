@@ -2,10 +2,12 @@
   "version": 2,
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
-    { "src": "santoor-yaman.mp3", "use": "@vercel/static" }
+    { "src": "santoor-yaman.mp3", "use": "@vercel/static" },
+    { "src": "api/verify-pin.js", "use": "@vercel/node" }
   ],
   "routes": [
     { "src": "/(.*)\\.(mp3|wav|ogg|mp4|webm|aac|jpg|jpeg|png|gif|ico|svg|css|js)", "dest": "/$1.$2" },
+    { "src": "/api/verify-pin", "dest": "/api/verify-pin.js", "methods": ["POST"] },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
