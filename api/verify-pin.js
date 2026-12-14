@@ -87,13 +87,19 @@ module.exports = async (req, res) => {
     return;
   }
 
+  // Vercel parses JSON bodies automatically, so req.body may already be an
+  // object. Handle both cases defensively.
   let body;
-  try {
-    body = JSON.parse(req.body || '{}');
-  } catch (_err) {
-    res.setHeader('Content-Type', 'application/json');
-    res.status(400).end(JSON.stringify({ error: 'Invalid request body' }));
-    return;
+  if (typeof req.body === 'object' && req.body !== null) {
+    body = req.body;
+  } else {
+    try {
+      body = JSON.parse(req.body || '{}');
+    } catch (_err) {
+      res.setHeader('Content-Type', 'application/json');
+      res.status(400).end(JSON.stringify({ error: 'Invalid request body' }));
+      return;
+    }
   }
 
   const pin = String(body.pin || '').trim();
